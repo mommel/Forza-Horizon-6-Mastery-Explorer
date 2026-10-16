@@ -3452,6 +3452,31 @@
   {
     "Manufacturer": "DEBERTI",
     "Year": "2018",
+    "Carname": "FORD MUSTANG GT",
+    "Mastery": [
+      null,
+      "faster_multiplier",
+      null,
+      "street_racing_events",
+      "hard_charger_skills",
+      "sideswipes_skills",
+      null,
+      "daredevil_skills",
+      "burnout_skills",
+      "drift_edrift_skills",
+      "lucky_escape_skills",
+      "near_miss",
+      "XP",
+      "speed_skills",
+      "drag_meet_events",
+      "break_skillchains_twice"
+    ],
+    "Price": null,
+    "Exclusive": null
+  },
+  {
+    "Manufacturer": "DEBERTI",
+    "Year": "2018",
     "Carname": "JEEP WRANGLER UNLIMITED",
     "Mastery": [
       "cross_country_events",
@@ -4894,6 +4919,31 @@
       "XP",
       "speed_skills",
       "drag_meet_events",
+      "break_skillchains_twice"
+    ],
+    "Price": null,
+    "Exclusive": null
+  },
+  {
+    "Manufacturer": "FERRARI",
+    "Year": "2024",
+    "Carname": "PUROSANGUE",
+    "Mastery": [
+      "cross_country_events",
+      null,
+      null,
+      null,
+      "kangaroo_skills",
+      "event_finish_score",
+      "ultimate_skillchain_scores",
+      null,
+      "air_skills",
+      "stuntman_skills",
+      "wrecking_ball_skills",
+      "crash_landing_skills",
+      "XP",
+      "near_miss",
+      "wreckage_skills",
       "break_skillchains_twice"
     ],
     "Price": null,
