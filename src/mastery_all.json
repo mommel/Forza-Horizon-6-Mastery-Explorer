@@ -4025,6 +4025,31 @@
     "Exclusive": null
   },
   {
+    "Manufacturer": "EUNOS",
+    "Year": "1990",
+    "Carname": "COSMO",
+    "Mastery": [
+      null,
+      null,
+      null,
+      "dirtracing_events",
+      "touge_events",
+      null,
+      "skillsong",
+      null,
+      "drafting_skills",
+      "drift_tap_skills",
+      "showoff_skills",
+      "convoy_skills",
+      "XP",
+      "drift_edrift_skills",
+      "pass_skills",
+      "break_skillchains_twice"
+    ],
+    "Price": null,
+    "Exclusive": null
+  },
+  {
     "Manufacturer": "EXOMOTIVE",
     "Year": "2018",
     "Carname": "EXOCET SPORT XP-5",
@@ -6847,6 +6872,31 @@
       "break_skillchains_twice"
     ],
     "Price": "19.475.080",
+    "Exclusive": null
+  },
+  {
+    "Manufacturer": "HOLDEN",
+    "Year": "1968",
+    "Carname": "MONARO GTS 327",
+    "Mastery": [
+      null,
+      null,
+      null,
+      null,
+      "hard_charger_skills",
+      "sideswipes_skills",
+      null,
+      "daredevil_skills",
+      "burnout_skills",
+      "drift_edrift_skills",
+      "lucky_escape_skills",
+      "near_miss",
+      "XP",
+      "speed_skills",
+      "drag_meet_events",
+      "break_skillchains_twice"
+    ],
+    "Price": null,
     "Exclusive": null
   },
   {
@@ -10625,6 +10675,31 @@
     "Exclusive": null
   },
   {
+    "Manufacturer": "MERCEDES-AMG",
+    "Year": "2024",
+    "Carname": "GT 63 4MATIC+",
+    "Mastery": [
+      null,
+      null,
+      "event_finish_score",
+      null,
+      "convoy_skills",
+      null,
+      "showoff_skills",
+      "dirtracing_events",
+      "clean_racing_skills",
+      "head-to-head_races",
+      "drift_edrift_skills",
+      "lucky_escape_skills",
+      "XP",
+      "speed_skills",
+      "pass_skills",
+      "break_skillchains_twice"
+    ],
+    "Price": null,
+    "Exclusive": null
+  },
+  {
     "Manufacturer": "MERCEDES-BENZ",
     "Year": "1954",
     "Carname": "300 SL COUPE",
@@ -14194,6 +14269,31 @@
       "XP",
       "link_skill_skills",
       "air_skills",
+      "break_skillchains_twice"
+    ],
+    "Price": null,
+    "Exclusive": null
+  },
+  {
+    "Manufacturer": "SALEEN",
+    "Year": "2004",
+    "Carname": "S7",
+    "Mastery": [
+      "dirtracing_events",
+      "skillsong",
+      null,
+      null,
+      "slingshot_skills",
+      "tripple_pass_skills",
+      null,
+      "drag_meet_events",
+      "drafting_skills",
+      "pass_skills",
+      "freeroam",
+      "speed_skills",
+      "XP",
+      "head-to-head_races",
+      "clean_racing_skills",
       "break_skillchains_twice"
     ],
     "Price": null,
