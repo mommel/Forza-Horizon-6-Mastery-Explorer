@@ -44,6 +44,19 @@ All files are developed in `src/` folder. By running the python script everythin
 python build_single_file.py
 ```
 
+The mobile page (`index_mobile.html`) is built separately and loads its icons from `assets/`:
+
+```
+python build_mobile_file.py
+```
+
+Phones use pre-rendered WebP versions of the mastery icons from `assets/mobile/` instead of the large SVGs. After adding or changing an SVG in `assets/`, regenerate them and commit `assets/mobile/` (any icon without an up-to-date render falls back to its SVG):
+
+```
+pip install resvg-py pillow
+python build_mobile_icons.py
+```
+
 ## Disclaimer
 
 Forza Horizon 6 is a registered trademark and property of Microsoft Corporation and Playground Games. This project is a non-commercial, fan-made tool created solely for the community to explore car mastery trees. It is not affiliated with, authorized, endorsed, or in any way officially connected to Playground Games, Microsoft Corporation, or the Forza Horizon franchise.

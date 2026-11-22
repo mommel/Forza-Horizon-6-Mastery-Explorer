@@ -1,4 +1,6 @@
-assets
+/assets/*
+# Pre-rendered mobile icons (build_mobile_icons.py) must be committed.
+!/assets/mobile/
 __pycache__
 *.txt
 __assets__

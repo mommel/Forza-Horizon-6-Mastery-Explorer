@@ -1,0 +1,208 @@
+{
+  "icons": {
+    "XP": {
+      "sha256": "51d70b90c6ee4a86e8fa8f1e16c803fb7bea49e8386eea131bf5642cff41929e",
+      "source": "XP.svg"
+    },
+    "air_skills": {
+      "sha256": "ed53e9e7b8e25a37054bdc1a71778b37206d1cc6b2809971ae9c303269694480",
+      "source": "air skills.svg"
+    },
+    "airborne_pass_skills": {
+      "sha256": "7d1cf1a4dd1b4af6676bff1ad6d064ea9de1454473fcca9eb6b7ba172a2b3a7b",
+      "source": "airborne pass skills.svg"
+    },
+    "break_skillchains_twice": {
+      "sha256": "77edcbaf7a563805e0f4cae29cddff6498b16a97b8f342e202293dc1a34123f2",
+      "source": "break skillchains twice.svg"
+    },
+    "burnout_skills": {
+      "sha256": "6cf08ab84cc2715fb7c6f822faba9a16539d4f5cdd4038b06d2dddee385e83c8",
+      "source": "burnout skills.svg"
+    },
+    "clean_racing_skills": {
+      "sha256": "24db115c89e8c191046d810df3d8db57adfb232de4aaecf220b2b13f61ec08cc",
+      "source": "clean racing skills.svg"
+    },
+    "combo_skills": {
+      "sha256": "4f47f3bf6db2096c56e0dd536a5d5b0c246f5f1e43494997ffc545635d098ad1",
+      "source": "combo skills.svg"
+    },
+    "convoy_skills": {
+      "sha256": "898da7df2f195fb30fe425dc93f23edcb21a2aedae40df93e7aeead4a7cf36ae",
+      "source": "convoy skills.svg"
+    },
+    "crash_landing_skills": {
+      "sha256": "536c8b5b4264af66b68aaeb0d15082b3b92a36bfa4d6716adf839806604fb875",
+      "source": "crash landing skills.svg"
+    },
+    "cross_country_events": {
+      "sha256": "a4afdb131c96a7556118f6b31967808dd20764789580ae72aefeab570c199259",
+      "source": "cross country events.svg"
+    },
+    "daredevil_skills": {
+      "sha256": "40ab4b41c20573b9eae776ed5bf08d48b34b01775fa6dcd6535eb02b25231f59",
+      "source": "daredevil skills.svg"
+    },
+    "dirtracing_events": {
+      "sha256": "47a25776a6a2e2ea066dbb7ef490597698aeeca74e72784deaca5525930f1aae",
+      "source": "dirtracing events.svg"
+    },
+    "drafting_skills": {
+      "sha256": "deb90b7ebbc46e69b55395c98cc923516dd6833983ab582fee74f4e188b83a6c",
+      "source": "drafting skills.svg"
+    },
+    "drag_meet_events": {
+      "sha256": "e1ee39d04f1f09dbdc8db288999ddb0c2fc29d7d507daf3e522b6c2c2611b5e7",
+      "source": "drag meet events.svg"
+    },
+    "drag_racing_events": {
+      "sha256": "a3401953bf4568cb238ae0f54230a6df24f528d1d3ad4a388f17ba3be98f446c",
+      "source": "drag racing events.svg"
+    },
+    "drift_edrift_skills": {
+      "sha256": "ea0a2dffd9311e44fb943f64d3492495336d6eaa47552c95d0452bc6ac9219aa",
+      "source": "drift edrift skills.svg"
+    },
+    "drift_tap_skills": {
+      "sha256": "fb69c83a760bf806fed233717e47eba34ff859654d89c26005337a422b4ab273",
+      "source": "drift tap skills.svg"
+    },
+    "event_finish_score": {
+      "sha256": "f824ef5c7dda0a0b54349e0edf6325147eee06dd3420ecf34c0a863d74497b73",
+      "source": "event finish score.svg"
+    },
+    "faster_multiplier": {
+      "sha256": "42bbf88f67d5cc4ba570c93981254310ce54d490533db7e80540011cefe40bd6",
+      "source": "faster multiplier.svg"
+    },
+    "freeroam": {
+      "sha256": "05ff9d7ec767abb2b0893766dcc87c4c8548e492f8785d6229c91f30715c7223",
+      "source": "freeroam.svg"
+    },
+    "get_a_new_car": {
+      "sha256": "fde92e2ebed86b276c6af53b6d2537710509b21b951b784a63395649a932c059",
+      "source": "get a new car.svg"
+    },
+    "hard_charger_skills": {
+      "sha256": "c24424df06f0a36e9ca69834e481a785bc1d6ede6922048cd8fe692c3ac2bed6",
+      "source": "hard charger skills.svg"
+    },
+    "head-to-head_races": {
+      "sha256": "59a927227aefd1cbb24dc26b3f3d4438f8317fb7963f426a6a95d16d60ae44e7",
+      "source": "head-to-head races.svg"
+    },
+    "instant_credits": {
+      "sha256": "7a58ebf4e68d4ce6f4625bbe0005776a2f6b22a2ced5e0cc2bbef5121ac552cb",
+      "source": "instant credits.svg"
+    },
+    "instant_super_wheel_spin": {
+      "sha256": "dc0bbd752944f8cbb94ef70a1570abbfcc8a8f285b5534be6099d436b574850e",
+      "source": "instant super wheel spin.svg"
+    },
+    "instant_wheel_spins": {
+      "sha256": "b8d7f19ded0f0fbccb42f7e8d504f1affbce4ffe1949c55b7df0e6b005c396d8",
+      "source": "instant wheel spins.svg"
+    },
+    "kangaroo_skills": {
+      "sha256": "ac4fee342f1eb6662c68efae0968c5a1fbc1ebbc44fde818d0d608b6de663626",
+      "source": "kangaroo skills.svg"
+    },
+    "landscaping_skills": {
+      "sha256": "45713a81dd479cc0cf7ea9a28e95f705096743c67878f9fce0bcf8d3fbc807a5",
+      "source": "landscaping skills.svg"
+    },
+    "link_skill_skills": {
+      "sha256": "7d3f5cb40d3a463fc7155e8e0bce3ef68d6a32a0e4785389f47390265100d32b",
+      "source": "link skill skills.svg"
+    },
+    "lucky_escape_skills": {
+      "sha256": "3db403df93d016b227c93fe00563ac23d97f3e09dfb6a3a7b2abd630ec3d8343",
+      "source": "lucky_escape_skills.svg"
+    },
+    "multiplier_goes_up_to": {
+      "sha256": "f86aed547972ec2d258b48b17bad703839cf84068db5dd04e765ccbb244d8db4",
+      "source": "multiplier goes up to.svg"
+    },
+    "near_miss": {
+      "sha256": "1508241ddb71af0551745d99d9bce60e6aac36944b4d8f2f4d33534ed0072f49",
+      "source": "near miss.svg"
+    },
+    "pass_skills": {
+      "sha256": "6400853e58636594feb2765a18c6e49f5699a48d76e798b31363880eebf1cb6e",
+      "source": "pass skills.svg"
+    },
+    "road_racing_events": {
+      "sha256": "2e7d0eafc9a6ec72459ab6033bc7bba3706709192342a0a25c804e36d805d368",
+      "source": "road racing events.svg"
+    },
+    "showoff_skills": {
+      "sha256": "7f034b4584644e95eb7bfc1200c252614ec3157a1670e83a82d203d54300bf04",
+      "source": "showoff skills.svg"
+    },
+    "sideswipes_skills": {
+      "sha256": "d4156cf0679112ec9c8d710feec4ab429173cbde9ba63fd75bd2346a11d42e73",
+      "source": "sideswipes skills.svg"
+    },
+    "skillchain_ends_later": {
+      "sha256": "2b9e6cb7289d84882cfc14cd69f5a2b282cd75e17b79d518ca0bc75b66ead9aa",
+      "source": "skillchain ends later.svg"
+    },
+    "skillsong": {
+      "sha256": "a62f53be639c4ffa65d453feed23c4e6b87e8e2299c8ccd3148798b4426a94d7",
+      "source": "skillsong.svg"
+    },
+    "slingshot_skills": {
+      "sha256": "6b7f56652d951e502f9e8e458d7e2bf11d853f521ce8dca166d728a51dc47e5c",
+      "source": "slingshot skills.svg"
+    },
+    "speed_skills": {
+      "sha256": "ff14e5fbfccd7250f7deebd6ff8dd4d1c76280265265ce99af7b50dc8fd0def7",
+      "source": "speed skills.svg"
+    },
+    "street_racing_events": {
+      "sha256": "b4f4fc618d36d78b017562beb5f58227dcc3c1b43380d64428adfc3b8511a615",
+      "source": "street racing events.svg"
+    },
+    "stuntman_skills": {
+      "sha256": "e13736643c1f94f43cc82328356d6dd4001d28e6ddaa0d068ffc2d4a0303cb95",
+      "source": "stuntman skills.svg"
+    },
+    "threading_the_needle_skills": {
+      "sha256": "8238fa41461c6cc331d9e8dde1f5b8f1947d5f006154c70731de47423d9b7a31",
+      "source": "threading the needle skills.svg"
+    },
+    "time_attack_events": {
+      "sha256": "18e87dcdd711c58f2961b9eb80f5551356b98f6abce5581d3c859b650db1e7a2",
+      "source": "time attack events.svg"
+    },
+    "touge_events": {
+      "sha256": "ec1f9423686909d20ef8839f164bf97290a42bba9a078a363912d0c8444558e8",
+      "source": "touge events.svg"
+    },
+    "trading_paint_skill": {
+      "sha256": "7d9346598c0cc369fcb6fbdfea2b02053d8678aa54eeb19051c2f2f2ed332517",
+      "source": "trading_paint_skill.svg"
+    },
+    "tripple_pass_skills": {
+      "sha256": "4b0357a7cf503024e9912afcc9ef00c7f3f4622437075eec95109cd5ac2124b9",
+      "source": "tripple pass skills.svg"
+    },
+    "ultimate_skillchain_scores": {
+      "sha256": "3925323b44045d55862d004c08e8088265f9c17dbb91a02bca46304d5a57cca6",
+      "source": "ultimate skillchain scores.svg"
+    },
+    "wreckage_skills": {
+      "sha256": "3f950f378258e21b256f712d9e763bf27de3c4f9f64a0dc0406a77352654b893",
+      "source": "wreckage skills.svg"
+    },
+    "wrecking_ball_skills": {
+      "sha256": "9c9fc86a5129663205aabee70c7387b22b30ba233ebec777b78b38a5eeba5ae7",
+      "source": "wrecking ball skills.svg"
+    }
+  },
+  "sizes": [
+    128,
+    256
+  ]
+}

@@ -150,6 +150,33 @@ function translateDOM() {
 // Check if running in the single-file built version or the development src/ version
 const assetBasePath = window.__MASTERY_DATA__ ? "./assets" : "../assets";
 
+// Set by build_mobile_file.py. The mobile build renders smaller batches ahead
+// of the viewport and uses pre-rendered raster icons (window.__MASTERY_ICONS__).
+// The desktop build (index.html) keeps its original behaviour in every branch.
+const IS_MOBILE_BUILD = window.__MOBILE_BUILD__ === true;
+const RENDER_CHUNK_SIZE = IS_MOBILE_BUILD ? 8 : 10;
+const RENDER_AHEAD_MARGIN = IS_MOBILE_BUILD ? "800px 0px" : "400px";
+const INPUT_RENDER_DELAY_MS = 150;
+
+// Mobile: typing or dragging the price slider rebuilds the list once the input
+// settles instead of on every event. Desktop: render immediately, as before.
+const renderAfterInput = (renderFn) =>
+  IS_MOBILE_BUILD ? debounce(renderFn, INPUT_RENDER_DELAY_MS) : renderFn;
+
+// Rendered widths of the icons, so srcset can pick the 128px or 256px raster.
+const PICKER_ICON_SIZES = "(max-width: 980px) 30vw, 160px";
+const SLOT_ICON_SIZES = "(max-width: 980px) 12vw, 40px";
+
+function debounce(fn, delay) {
+  let timer = null;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), delay);
+  };
+}
+
+const isMobileLayout = () => window.innerWidth <= 980;
+
 const iconGrid = document.querySelector("#icon-grid");
 const results = document.querySelector("#results");
 const activeFilters = document.querySelector("#active-filters");
@@ -181,20 +208,28 @@ function handleAssetError(event) {
   image.style.opacity = "0.15"; // Dim failed assets to look locked/placeholder
 }
 
-function createAssetImage(key, alt, className = "") {
+function createAssetImage(key, alt, className = "", sizes = SLOT_ICON_SIZES) {
   const image = document.createElement("img");
 
-  if (window.__MASTERY_SVGS__ && window.__MASTERY_SVGS__[key]) {
-    image.src = window.__MASTERY_SVGS__[key];
-  } else {
-    const svgPath = getSVGPath(key);
-    image.src = svgPath;
-  }
-
-  image.alt = alt;
+  // Lazy loading must be set before src, otherwise some browsers (Safari)
+  // start fetching immediately.
   image.loading = "lazy";
   image.decoding = "async";
+  image.alt = alt;
   image.addEventListener("error", handleAssetError);
+
+  const icon = window.__MASTERY_ICONS__ && window.__MASTERY_ICONS__[key];
+  if (icon) {
+    if (icon.srcset) {
+      image.sizes = sizes;
+      image.srcset = icon.srcset;
+    }
+    image.src = icon.src;
+  } else if (window.__MASTERY_SVGS__ && window.__MASTERY_SVGS__[key]) {
+    image.src = window.__MASTERY_SVGS__[key];
+  } else {
+    image.src = getSVGPath(key);
+  }
 
   if (className) {
     image.className = className;
@@ -212,7 +247,7 @@ function createIconButton(key, index) {
   button.setAttribute("aria-pressed", "false");
   button.title = t('perks.' + key) || formatLabel(key);
 
-  button.append(createAssetImage(key, `${formatLabel(key)} icon`));
+  button.append(createAssetImage(key, `${formatLabel(key)} icon`, "", PICKER_ICON_SIZES));
 
   const copy = document.createElement("div");
   copy.className = "icon-copy";
@@ -231,17 +266,19 @@ function createIconButton(key, index) {
   copy.append(copyInner);
   button.append(copy);
 
-  button.addEventListener("click", () => {
-    if (state.selected.has(key)) {
-      state.selected.delete(key);
-    } else {
-      state.selected.add(key);
-    }
-    syncButtons();
-    render();
-  });
+  button.addEventListener("click", () => togglePerk(key));
 
   return button;
+}
+
+function togglePerk(key) {
+  if (state.selected.has(key)) {
+    state.selected.delete(key);
+  } else {
+    state.selected.add(key);
+  }
+  syncButtons();
+  render();
 }
 
 function syncButtons() {
@@ -315,6 +352,30 @@ function renderActiveFilters() {
     });
 }
 
+const hideButtonTemplate = (() => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "hide-car-btn";
+  button.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`;
+  return button;
+})();
+
+// One listener for every card instead of 17 per card.
+results.addEventListener("click", (event) => {
+  const hideBtn = event.target.closest(".hide-car-btn");
+  if (hideBtn && hideBtn.dataset.carKey) {
+    state.hiddenCars.add(hideBtn.dataset.carKey);
+    saveHiddenCars();
+    render();
+    return;
+  }
+
+  const slot = event.target.closest(".mastery-slot[data-mastery]");
+  if (slot) {
+    togglePerk(slot.dataset.mastery);
+  }
+});
+
 function buildCard(entry) {
   const fragment = cardTemplate.content.cloneNode(true);
   fragment.querySelector(".name-text").textContent = entry.Carname;
@@ -339,19 +400,15 @@ function buildCard(entry) {
   yearContainer.style.display = "flex";
   yearContainer.style.justifyContent = "space-between";
   yearContainer.style.alignItems = "center";
-  
-  const hideBtn = document.createElement("button");
-  hideBtn.className = "hide-car-btn";
+
+  // Clicks are handled by the delegated listener on #results.
+  const hideBtn = hideButtonTemplate.cloneNode(true);
   hideBtn.title = t('ui.hideCar') || "Hide Car";
-  hideBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`;
-  
-  hideBtn.addEventListener("click", () => {
-    state.hiddenCars.add(getCarKey(entry));
-    saveHiddenCars();
-    render();
-  });
-  
+  hideBtn.setAttribute("aria-label", hideBtn.title);
+  hideBtn.dataset.carKey = getCarKey(entry);
+
   const yearText = document.createElement("span");
+  yearText.className = "car-year-text";
   yearText.textContent = entry.Year;
   yearContainer.append(hideBtn, yearText);
 
@@ -374,18 +431,9 @@ function buildCard(entry) {
 
       const img = createAssetImage(mastery, `${formatLabel(mastery)} mastery icon`, "mastery-icon");
       slot.title = t('perks.' + mastery) || formatLabel(mastery);
+      // Clicking a perk inside a card toggles it in the filters (delegated listener on #results).
+      slot.dataset.mastery = mastery;
       slot.append(img);
-
-      // Interactive shortcut: clicking a perk inside a card toggles it in filters!
-      slot.addEventListener("click", () => {
-        if (state.selected.has(mastery)) {
-          state.selected.delete(mastery);
-        } else {
-          state.selected.add(mastery);
-        }
-        syncButtons();
-        render();
-      });
     } else {
       slot.classList.add("empty-slot");
       const dot = document.createElement("div");
@@ -530,8 +578,8 @@ function render() {
 
   let currentManufacturer = null;
   let index = 0;
-  const CHUNK_SIZE = 10;
-  
+  const CHUNK_SIZE = RENDER_CHUNK_SIZE;
+
   // Keep track of render passes to abort stale ones
   if (!state.currentRenderId) state.currentRenderId = 0;
   state.currentRenderId++;
@@ -592,7 +640,7 @@ function render() {
             window.__scrollObserver.disconnect();
             requestAnimationFrame(() => setTimeout(renderChunk, 0));
           }
-        }, { rootMargin: "400px" });
+        }, { rootMargin: RENDER_AHEAD_MARGIN });
         window.__scrollObserver.observe(newSentinel);
       }
     }
@@ -681,7 +729,11 @@ function initPriceSlider() {
   const step = Math.max(1, Math.floor(range / 100)); // ~100 steps
   minSlider.step = step;
   maxSlider.step = step;
-  
+
+  // Dragging fires dozens of input events per second; on mobile keep the
+  // labels live but only rebuild the result list once the thumb settles.
+  const renderSoon = renderAfterInput(render);
+
   const handleInput = (e) => {
     let minVal = parseInt(minSlider.value, 10);
     let maxVal = parseInt(maxSlider.value, 10);
@@ -698,9 +750,9 @@ function initPriceSlider() {
     
     state.minPrice = minVal;
     state.maxPrice = maxVal;
-    
+
     updatePriceSliderUI();
-    render();
+    renderSoon();
   };
   
   minSlider.addEventListener("input", handleInput);
@@ -903,9 +955,15 @@ async function init() {
     render();
   });
 
+  const renderSearchSoon = renderAfterInput(render);
   searchInput.addEventListener("input", (e) => {
     state.searchQuery = e.target.value;
-    render();
+    // On phones the search lives in the drawer: reveal the results behind it
+    // so they are visible as soon as the drawer closes.
+    if (IS_MOBILE_BUILD && state.searchQuery.trim() && mobileUI) {
+      mobileUI.showResults();
+    }
+    renderSearchSoon();
   });
 
   const filterBuyable = document.querySelector("#filter-buyable");
@@ -989,10 +1047,10 @@ function initMobileInteractions() {
   }
   [searchContainer, toolbarSection, langSelectContainer, appFooter].forEach(saveLocation);
   
-  let isMobile = window.innerWidth <= 980;
-  
+  let isMobile = isMobileLayout();
+
   function handleResize() {
-    const currentlyMobile = window.innerWidth <= 980;
+    const currentlyMobile = isMobileLayout();
     if (currentlyMobile !== isMobile) {
       isMobile = currentlyMobile;
       if (isMobile) {
@@ -1128,8 +1186,17 @@ function initMobileInteractions() {
   }
   
   setupAccordion(isMobile);
+
+  return {
+    showResults() {
+      if (isMobile && activePanel !== "output") {
+        activePanel = "output";
+        updateAccordionUI();
+      }
+    }
+  };
 }
 
-initMobileInteractions();
+const mobileUI = initMobileInteractions();
 
 init();
