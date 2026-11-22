@@ -5075,6 +5075,31 @@
     "Exclusive": null
   },
   {
+    "Manufacturer": "FIAT",
+    "Year": "1987",
+    "Carname": "PANDA",
+    "Mastery": [
+      null,
+      null,
+      null,
+      null,
+      "slingshot_skills",
+      "threading_the_needle_skills",
+      null,
+      "convoy_skills",
+      "drafting_skills",
+      "daredevil_skills",
+      "trading_paint_skill",
+      "time_attack_events",
+      "XP",
+      "near_miss",
+      "street_racing_events",
+      "break_skillchains_twice"
+    ],
+    "Price": null,
+    "Exclusive": null
+  },
+  {
     "Manufacturer": "FORD",
     "Year": "1932",
     "Carname": "DE LUXE FIVE-WINDOW COUPE",
@@ -11819,6 +11844,31 @@
       "XP",
       "event_finish_score",
       "drafting_skills",
+      "break_skillchains_twice"
+    ],
+    "Price": null,
+    "Exclusive": null
+  },
+  {
+    "Manufacturer": "NISSAN",
+    "Year": "1983",
+    "Carname": "240RS",
+    "Mastery": [
+      null,
+      "head-to-head_races",
+      null,
+      null,
+      "dirtracing_events",
+      "combo_skills",
+      null,
+      "ultimate_skillchain_scores",
+      "air_skills",
+      "speed_skills",
+      "multiplier_goes_up_to",
+      "instant_wheel_spins",
+      "XP",
+      "drift_edrift_skills",
+      "sideswipes_skills",
       "break_skillchains_twice"
     ],
     "Price": null,
