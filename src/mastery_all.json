@@ -15201,6 +15201,31 @@
   },
   {
     "Manufacturer": "TOYOTA",
+    "Year": "1965",
+    "Carname": "TOYOTA SPORTS 800 FANTA EDITION",
+    "Mastery": [
+      null,
+      null,
+      null,
+      "dirtracing_events",
+      "touge_events",
+      null,
+      "skillsong",
+      null,
+      "drafting_skills",
+      "drift_tap_skills",
+      "showoff_skills",
+      "convoy_skills",
+      "XP",
+      "drift_edrift_skills",
+      "pass_skills",
+      "break_skillchains_twice"
+    ],
+    "Price": null,
+    "Exclusive": null
+  },
+  {
+    "Manufacturer": "TOYOTA",
     "Year": "1969",
     "Carname": "2000GT",
     "Mastery": [
