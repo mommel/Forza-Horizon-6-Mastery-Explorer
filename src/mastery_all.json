@@ -6975,6 +6975,31 @@
     "Exclusive": null
   },
   {
+    "Manufacturer": "HILLMAN",
+    "Year": "1966",
+    "Carname": "IMP",
+    "Mastery": [
+      null,
+      null,
+      null,
+      null,
+      "threading_the_needle_skills",
+      null,
+      "skillchain_ends_later",
+      "multiplier_goes_up_to",
+      "near_miss",
+      "stuntman_skills",
+      "air_skills",
+      "convoy_skills",
+      "XP",
+      "pass_skills",
+      "event_finish_score",
+      "break_skillchains_twice"
+    ],
+    "Price": null,
+    "Exclusive": null
+  },
+  {
     "Manufacturer": "HOLDEN",
     "Year": "1968",
     "Carname": "MONARO GTS 327",
@@ -14072,6 +14097,31 @@
       "break_skillchains_twice"
     ],
     "Price": "261.250",
+    "Exclusive": null
+  },
+  {
+    "Manufacturer": "PORSCHE",
+    "Year": "2025",
+    "Carname": "MACAN GTS",
+    "Mastery": [
+      "cross_country_events",
+      null,
+      null,
+      null,
+      "kangaroo_skills",
+      "event_finish_score",
+      "ultimate_skillchain_scores",
+      null,
+      "air_skills",
+      "stuntman_skills",
+      "wrecking_ball_skills",
+      "crash_landing_skills",
+      "XP",
+      "near_miss",
+      "wreckage_skills",
+      "break_skillchains_twice"
+    ],
+    "Price": null,
     "Exclusive": null
   },
   {
