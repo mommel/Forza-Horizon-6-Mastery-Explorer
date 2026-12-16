@@ -3525,6 +3525,31 @@
     "Exclusive": null
   },
   {
+    "Manufacturer": "DATSUN",
+    "Year": "1972",
+    "Carname": "MOZ RALLYE",
+    "Mastery": [
+      "instant_super_wheel_spin",
+      "dirtracing_events",
+      null,
+      "multiplier_goes_up_to",
+      null,
+      "faster_multiplier",
+      "combo_skills",
+      null,
+      "drift_edrift_skills",
+      "sideswipes_skills",
+      "airborne_pass_skills",
+      "crash_landing_skills",
+      "XP",
+      "wreckage_skills",
+      "air_skills",
+      "break_skillchains_twice"
+    ],
+    "Price": null,
+    "Exclusive": null
+  },
+  {
     "Manufacturer": "DE TOMASO",
     "Year": "1984",
     "Carname": "PANTERA GT5",
@@ -10097,6 +10122,31 @@
       "break_skillchains_twice"
     ],
     "Price": "38.000",
+    "Exclusive": null
+  },
+  {
+    "Manufacturer": "MAZDA",
+    "Year": "1993",
+    "Carname": "TRMNL RACING RX-7",
+    "Mastery": [
+      null,
+      "skillchain_ends_later",
+      null,
+      null,
+      "lucky_escape_skills",
+      "sideswipes_skills",
+      "combo_skills",
+      null,
+      "near_miss",
+      "drift_tap_skills",
+      "freeroam",
+      "skillsong",
+      "XP",
+      "drift_edrift_skills",
+      "convoy_skills",
+      "break_skillchains_twice"
+    ],
+    "Price": null,
     "Exclusive": null
   },
   {
